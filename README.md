@@ -19,10 +19,29 @@ pnpm ingest       # process each not-yet-ingested message once, then exit
 pnpm ingest:poll  # run `ingest` every 60s (after each run completes) until Ctrl+C
 ```
 
-Change the target contact in `src/imessage.ts` (`FILTER_HANDLE`). Override the
+Change the target contact in `src/config.ts` (`FILTER_HANDLE`). Override the
 datastore path with `MESSAGES_DB=/path/to.db`. Poll faster for testing with
 `POLL_INTERVAL_MS=5000 pnpm sync:poll` or
 `INGEST_POLL_INTERVAL_MS=5000 pnpm ingest:poll`.
+
+## Layout
+
+```
+src/
+  config.ts        tunables: FILTER_HANDLE (contact), SYSTEM_PROMPT + ALLOWED_TOOLS (ingest agent)
+  chat-db.ts       read the macOS Messages chat.db (read-only source of truth)
+  datastore.ts     the local messages.db (schema, open, StoredMessage)
+  sync/
+    sync.ts        chat.db → messages.db (one-shot; `pnpm sync`)
+    poll.ts        run sync on an interval (`pnpm sync:poll`)
+  ingest/
+    ingest.ts      walk messages.db, ingest un-ingested rows (`pnpm ingest`)
+    poll.ts        run ingest on an interval (`pnpm ingest:poll`)
+    taskly.ts      drive Claude Code headless to route a message via Taskly MCP
+```
+
+`sync/` and `ingest/` each hold a one-shot command plus its poller; shared
+modules (`chat-db`, `datastore`, `config`) sit at the top level.
 
 ### The datastore (`data/messages.db`)
 

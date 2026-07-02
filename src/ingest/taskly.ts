@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdirSync, createWriteStream, type WriteStream } from "node:fs";
 import { join } from "node:path";
-import { SYSTEM_PROMPT, ALLOWED_TOOLS } from "./consts.ts";
+import { SYSTEM_PROMPT, ALLOWED_TOOLS } from "../config.ts";
 
 // // // // 
 

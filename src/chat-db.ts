@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
 import os from "node:os";
 import path from "node:path";
-import { FILTER_HANDLE } from "./consts";
+import { FILTER_HANDLE } from "./config.ts";
 
 // // // //
 

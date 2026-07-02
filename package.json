@@ -5,10 +5,10 @@
   "type": "module",
   "description": "Exploratory: read the most recent iMessages from the local chat.db (read-only)",
   "scripts": {
-    "sync": "node --disable-warning=ExperimentalWarning src/sync.ts",
-    "sync:poll": "node --disable-warning=ExperimentalWarning src/poll.ts",
-    "ingest": "node --disable-warning=ExperimentalWarning src/ingest.ts",
-    "ingest:poll": "node --disable-warning=ExperimentalWarning src/ingest-poll.ts"
+    "sync": "node --disable-warning=ExperimentalWarning src/sync/sync.ts",
+    "sync:poll": "node --disable-warning=ExperimentalWarning src/sync/poll.ts",
+    "ingest": "node --disable-warning=ExperimentalWarning src/ingest/ingest.ts",
+    "ingest:poll": "node --disable-warning=ExperimentalWarning src/ingest/poll.ts"
   },
   "engines": {
     "node": ">=24"

@@ -1,6 +1,6 @@
-import { openReadonlyDb, queryThread, macTimeToDate, messageText } from "./imessage.ts";
-import { openDatastore, DATASTORE_PATH } from "./datastore.ts";
-import { FILTER_HANDLE } from "./consts.ts";
+import { openReadonlyDb, queryThread, macTimeToDate, messageText } from "../chat-db.ts";
+import { openDatastore, DATASTORE_PATH } from "../datastore.ts";
+import { FILTER_HANDLE } from "../config.ts";
 
 // // // //
 

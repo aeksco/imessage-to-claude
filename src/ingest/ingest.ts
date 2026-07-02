@@ -1,6 +1,6 @@
 import type { StatementSync } from "node:sqlite";
-import { openDatastore, DATASTORE_PATH, type StoredMessage } from "./datastore.ts";
-import { ingestToTaskly } from "./ingest-to-taskly.ts";
+import { openDatastore, DATASTORE_PATH, type StoredMessage } from "../datastore.ts";
+import { ingestToTaskly } from "./taskly.ts";
 
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
