@@ -1,0 +1,19 @@
+{
+  "name": "imessage-callbacks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Exploratory: read the most recent iMessages from the local chat.db (read-only)",
+  "scripts": {
+    "sync": "node --disable-warning=ExperimentalWarning src/sync.ts",
+    "sync:poll": "node --disable-warning=ExperimentalWarning src/poll.ts",
+    "ingest": "node --disable-warning=ExperimentalWarning src/ingest.ts",
+    "ingest:poll": "node --disable-warning=ExperimentalWarning src/ingest-poll.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@types/node": "^26.1.0"
+  }
+}

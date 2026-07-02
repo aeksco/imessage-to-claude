@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# local datastore — regenerable from chat.db via `pnpm sync`
+# (includes SQLite WAL sidecars: messages.db-wal, messages.db-shm)
+/data/*
+!/data/.gitkeep
+
+# logs
+/logs/*
+!/logs/.gitkeep
+
+# macOS
+.DS_Store
