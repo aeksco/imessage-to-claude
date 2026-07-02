@@ -28,3 +28,6 @@ export const ALLOWED_TOOLS = ["mcp__claude_ai_Taskly__*"];
 
 // The conversation to read (phone number or email). Set to null to read all.
 export const FILTER_HANDLE: string | null = "neuntausendh@gmail.com";
+
+// The model to use for the conversation.
+export const MODEL = "sonnet"

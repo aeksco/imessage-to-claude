@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { mkdirSync, createWriteStream, type WriteStream } from "node:fs";
 import { join } from "node:path";
-import { SYSTEM_PROMPT, ALLOWED_TOOLS } from "../config.ts";
+import { SYSTEM_PROMPT, ALLOWED_TOOLS, MODEL } from "../config.ts";
 
 // // // // 
 
@@ -62,6 +62,7 @@ export async function ingestToTaskly(
 
     const args = [
       "-p", message,
+      "--model", MODEL,
       "--append-system-prompt", SYSTEM_PROMPT,
       "--allowedTools", ALLOWED_TOOLS.join(","),
       "--permission-mode", "dontAsk",
@@ -217,23 +218,4 @@ function logEvent(evt: any, sink: (line: string) => void): void {
  *   const res = await ingest("https://youtube.com/watch?v=abc123", true);
  *   console.log(res.ingest);
  *
- * From the command line (run with a TS runner like tsx). Pass --log to enable
- * console + file logging:
- *   npx tsx ingest.ts "https://youtube.com/watch?v=abc123"          # quiet
- *   npx tsx ingest.ts "https://youtube.com/watch?v=abc123" --log    # verbose
- *
- * Runs as an ES module (uses import.meta). Use tsx, or set "type": "module"
- * in package.json if you compile it. Delete the block below to import only.
  */
-// if (import.meta.url === `file://${process.argv[1]}`) {
-//   const message = process.argv[2];
-//   const log = process.argv.includes("--log");
-//   if (!message) {
-//     console.error('Usage: tsx ingest.ts "<message>" [--log]');
-//     process.exit(2);
-//   }
-//   ingest(message, log).then(({ ingest }) => {
-//     console.log(JSON.stringify({ ingest }));
-//     process.exit(ingest ? 0 : 1);
-//   });
-// }
