@@ -1,9 +1,9 @@
 {
-  "name": "imessage-callbacks",
+  "name": "imessage-to-claude",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Exploratory: read the most recent iMessages from the local chat.db (read-only)",
+  "description": "A small sample pipeline: mirror iMessages from the local chat.db (read-only) and route each new message to a Claude Code agent.",
   "scripts": {
     "sync": "node --disable-warning=ExperimentalWarning src/sync/sync.ts",
     "sync:poll": "node --disable-warning=ExperimentalWarning src/sync/poll.ts",

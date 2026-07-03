@@ -1,8 +1,13 @@
-# imessage-callbacks
+# imessage-to-claude
 
-Exploratory tooling that mirrors an iMessage conversation from your local
-`~/Library/Messages/chat.db` into a small SQLite datastore and ingests the
-messages. Reads of `chat.db` are **read-only** (`readonly: true`, never writes).
+A small sample pipeline that mirrors an iMessage conversation from your local
+`~/Library/Messages/chat.db` into a SQLite datastore, then routes each new
+message to a **Claude Code** agent. Reads of `chat.db` are **read-only**
+(`readonly: true`, never writes).
+
+Built as a learning example — the interesting parts are reading the macOS
+`chat.db`, a two-stage sync → ingest pipeline, and driving Claude Code headless
+with MCP tools.
 
 ## Requirements
 
